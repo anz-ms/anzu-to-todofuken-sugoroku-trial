@@ -88,7 +88,7 @@ ruby rt{font-size:max(.5em,10px);font-weight:400;letter-spacing:0}
 .btn.ghost{border-color:var(--line);color:var(--ink)}
 .btn.warm{border-color:var(--ng);color:var(--ng)}
 .btn:disabled{background:#eceeea;border-color:#d0d4ce;color:var(--faint)}
-@media (hover:hover){.btn:not(:disabled):hover{background:var(--primary-soft)}.btn.primary:not(:disabled):hover{background:var(--primary-dark)}}
+@media (hover:hover){.btn:not(:disabled):not([data-response]):hover{background:var(--primary-soft)}.btn.primary:not(:disabled):hover{background:var(--primary-dark)}}
 .btn:active:not(:disabled){transform:translateY(1px)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
 .note{font-size:16px;color:var(--muted);line-height:1.7}
@@ -241,7 +241,7 @@ details[open]>summary .chev{transform:rotate(-135deg);margin:4px 4px 0}
 .mapsvg .mk.ng circle{fill:var(--ng)}
 .mapsvg .mk text{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:central}
 .mapsvg path.tap:focus{outline:none}
-.mapsvg path.tap:focus-visible{stroke:var(--ok);stroke-width:5}
+.mapsvg path.tap:focus-visible{stroke:#b7640e;stroke-width:5}
 .sil{display:block;width:100%;height:100%}
 .sil path{fill:var(--sc,#5b8f75);stroke:#1e2b2a;stroke-width:2;vector-effect:non-scaling-stroke;fill-rule:evenodd}
 
@@ -274,7 +274,7 @@ details[open]>summary .chev{transform:rotate(-135deg);margin:4px 4px 0}
 .qtext .tag{display:inline-block;vertical-align:middle;font-size:15px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--line-strong);border-radius:999px;padding:0 10px;margin-right:6px}
 .choices2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .choice{position:relative;min-height:64px;padding:8px 14px;border-radius:14px;background:#fff;border:2px solid var(--line-strong);font-size:clamp(20px,2.4vw,24px);font-weight:700;line-height:1.3;color:var(--ink)}
-@media (hover:hover){.choice:not(:disabled):hover{background:var(--primary-soft);border-color:var(--primary)}}
+
 .choice:active:not(:disabled){transform:translateY(1px)}
 .choice small{display:block;font-size:15px;color:var(--muted)}
 .choice.ok{background:var(--ok-soft);border:3px solid var(--ok);color:#123f73}
@@ -693,7 +693,7 @@ button:active:enabled{transform:translateY(2px)}
 .qtext{line-height:1.68;word-break:normal}
 .qtext .tgt{font-size:1.1em}
 .qgrid .choice{border-color:#b8ab8c;background:#fffcf2;border-radius:13px;min-height:clamp(62px,10vh,86px)}
-.qgrid .choice:enabled:hover{background:#e5f5eb;border-color:var(--primary)}
+
 .qgrid .choice.ok{background:var(--ok-soft);border-color:var(--ok)}
 .qgrid .choice.ng{background:var(--ng-soft);border-color:var(--ng)}
 .qgrid .choice:disabled:not(.ok,.ng){background:#f7f3e9;border-color:#d9d3c7}
@@ -1563,7 +1563,7 @@ button,.btn,.tool,.choice,select,input{font-family:inherit}
 .wardPerks .glyph{background:#11394a;color:#ffe186;padding:9px;width:54px;height:54px;border-radius:50%}
 .wardPerks strong{font-size:1.1em;color:#096854}
 .wardPerks small{font-size:15px;word-break:normal}
-.wardPerks button:enabled:hover,.pickGrid button:enabled:hover{border-color:#096854;background:#e1f7de}
+.pickGrid button:enabled:hover{border-color:#096854;background:#e1f7de}
 .wdResult .starScore{font-size:31px;letter-spacing:.15em;color:#bd7406}
 @media(max-width:670px) and (orientation:portrait){
  .teamBook,.spellBook{padding:8px 9px 12px;gap:10px}
@@ -1857,6 +1857,17 @@ button,.btn,.tool,.choice,select,input{font-family:inherit}
 .starRibbon path.lit{fill:#fffad5;stroke:#ffd142;filter:drop-shadow(0 0 1.4px gold)}
 
 .charmInk{position:absolute;width:25%;left:21%;top:20%;transform:skewX(-6deg) rotate(-3deg)}
+
+/* v8.3 */
+.wardActors{position:absolute;inset:0;pointer-events:none;isolation:isolate;overflow:hidden}
+.wardActor{position:absolute;top:0;left:0;pointer-events:none}
+.wardActor:before{content:"";position:absolute;bottom:-5%;left:14%;width:72%;height:13%;border-radius:50%;background:#44242140}
+.wardActor.royal:after{content:"";position:absolute;inset:-23%;z-index:-1;background:radial-gradient(ellipse,#fff779df,transparent 70%)}
+.wardActor i{position:absolute;bottom:106%;left:20%;width:60%;height:clamp(3px,1.1cqh,7px);border-radius:3px;background:#15263ee6;overflow:hidden}
+.wardActor i b{display:block;height:100%;background:#46ebc1}
+.qvis .mapsvg,.loupe .mapsvg{-webkit-tap-highlight-color:transparent}
+.qgrid .choice,.wardChoices .btn,.wardPerks button{transition:none}
+
 
 </style>
 </head>
@@ -3145,6 +3156,7 @@ function showQuestionVisual(vis,q,tap){
   if(box.parentNode!==vis)vis.replaceChildren(box);
   if(svg.contains(document.activeElement))document.activeElement.blur();
   svg.querySelectorAll('.mk,.capdot').forEach(el=>el.remove());
+  svg.querySelectorAll('path.pf.ok,path.pf.ng').forEach(p=>p.classList.remove('ok','ng'));
   const o={area,tap,cls:{}};
   if(q.kind==='mapName'||q.kind==='cap')o.cls[q.c]='hl';
   if(q.kind==='cap'||q.kind==='capRev')o.caps=[{c:q.c,hl:q.kind==='capRev'}];
@@ -3571,9 +3583,9 @@ function wardLock(c){
  if(c<55)return areaName(c-48)+'を クリアしよう';
  return c===55?'日本一周を クリアしよう':'日本一周と かたちあて 100点で 登場';
 }
-const wardCache=new Map(),wardSources=new Map();
+const wardSources=new Map();
 function wardBitmap(c){
- if(wardCache.has(c))return wardCache.get(c);
+
  const cv=document.createElement('canvas');cv.width=cv.height=320;
  const ctx=cv.getContext('2d',{willReadFrequently:true});
  ctx.scale(2,2);ctx.lineJoin='round';ctx.lineCap='round';
@@ -3633,10 +3645,14 @@ function wardBitmap(c){
   oval(side*10,-3,4.7,7.9,'#291c31','#fff4d9',1.6);oval(side*10+1,-6,1.6,2,'white');oval(side*16,6,4.7,2.6,'#ff7863');
  }
  shape('M-5 5Q0 7 5 5Q4 12 0 12Q-4 12 -5 5','#db564c',2.2);
- ctx.restore();wardCache.set(c,cv);return cv;
+ ctx.restore();return cv;
 }
 function wardIcon(c){
- if(!wardSources.has(c))wardSources.set(c,wardBitmap(c).toDataURL());
+ if(!wardSources.has(c)){
+  const art=wardBitmap(c);
+  wardSources.set(c,art.toDataURL('image/png'));
+  art.width=art.height=1;
+ }
  return '<img class="wardIcon" alt="" draggable="false" src="'+wardSources.get(c)+'">';
 }
 
@@ -3671,7 +3687,7 @@ function teamTile(c,i,run=false){
 }
 function showWardGuide(){
  const tips=[
- ['本を まもろう','左の 本が 風で とばされる 前に、右の 門を ひらこう。'],
+ ['本を まもろう','右の 門を ひらこう！ 元気が なくなった なかまは 本に もどるよ。また よんでね。'],
  ['青い しずくは まりょく','カードの 数だけ まりょくを 使うよ。時間が たつと また たまるよ。'],
  ['金の カード','光ったら タップ！ まりょくは いらないよ。旅で 風の 試練を こえると なかまが ふえるよ。'],
  ['師匠の 手紙','とどいたら タップ。時間が 止まるよ。正解すると その ステージで 使える ごほうびを えらべるよ。']];
@@ -3775,7 +3791,7 @@ function newDefense(n,back){
  nextMail:20,mail:false,question:null,step:0,previous:0,right:0,miss:0,paused:false,over:'',note:'カードを おして なかまを よぼう！',until:6};
 }
 function wardTip(g,text,sec=2.3){g.note=text;g.until=g.t+sec}
-function burst(g,x,type,from=x){g.fx.push({x,type,from,age:0,life:type==='summon'?.85:type==='bolt'?.28:.45})}
+function burst(g,x,type,from=x){g.fx.push({x,type,from,age:0,life:type==='return'?.8:type==='summon'?.85:type==='bolt'?.28:.45})}
 function summon(g,i){
  const card=g.deck[i];if(!card||!card.c||g.paused||g.over)return false;
  const {c,st,left}=card;
@@ -3831,6 +3847,13 @@ function stepDefense(g,dt){
   }
  }
  g.foes.sort((a,b)=>a.x-b.x);advance(g.units,g.foes,1);advance(g.foes,g.units,-1);
+ for(const u of g.units)if(u.hp<=0){
+  burst(g,u.x,'return');
+  if(!g.returnTip&&!g.mail&&g.t>=g.until){
+   wardTip(g,(u.c>47?wardShort(u.c):P(u.c).n)+'は 本に もどったよ。また よべるよ！',2.6);
+   g.returnTip=true;
+  }
+ }
  g.cleared+=g.foes.filter(f=>f.hp<=0).length;g.units=g.units.filter(u=>u.hp>0);g.foes=g.foes.filter(f=>f.hp>0);
  if(g.gate<=0)g.over='win';else if(g.book<=0)g.over='lose';
 }
@@ -3844,6 +3867,7 @@ function startDefense(n,back=showTitle){
  <main class="wdPlay"><section class="battlefield">
  ${img(AREA_IMG[g.area]+'.webp','wideView')}
  <canvas id="lane" role="img" aria-label="左の 本を まもって 右の 風の 門を ひらこう"></canvas>
+ <div class="wardActors" aria-hidden="true"></div>
  <div class="skyHUD"><div><b>旅の 本</b><span><i data-hp="book"></i></span></div><div><b>風の 門</b><span><i data-hp="gate"></i></span></div></div>
  <div class="skyTip" role="status"></div></section>
  <section class="spellBook"><div class="spellTop"><div class="magic"><b>まりょく</b><div><i></i></div><strong></strong></div>
@@ -3886,10 +3910,14 @@ function startDefense(n,back=showTitle){
  letter.onclick=()=>{if(g.mail&&!g.paused)wardLetter(g)};
  const rest=()=>{if(!g.paused&&!g.over&&DEF===g)pauseWard(g)};
  $('[data-pause]').onclick=rest;
- const hidden=()=>{if(document.hidden)rest()};
+ const redraw=()=>{if(DEF===g&&ctx.canvas.isConnected)drawLane(ctx,g)};
+ const hidden=()=>{if(document.hidden)rest();else redraw()};
+ const watcher=typeof ResizeObserver==='function'?new ResizeObserver(redraw):null;
+ if(watcher)watcher.observe(ctx.canvas);
+ ctx.canvas.addEventListener('contextrestored',redraw);
  const keys=e=>{if(e.repeat||g.paused||g.over)return;if(e.key==='Escape')rest();else if(/^[1-6]$/.test(e.key))summon(g,+e.key-1)};
  document.addEventListener('visibilitychange',hidden);document.addEventListener('keydown',keys);
- viewCleanup=()=>{document.removeEventListener('visibilitychange',hidden);document.removeEventListener('keydown',keys)};
+ viewCleanup=()=>{watcher?.disconnect();ctx.canvas.removeEventListener('contextrestored',redraw);document.removeEventListener('visibilitychange',hidden);document.removeEventListener('keydown',keys)};
  sync();drawLane(ctx,g);defFrame=requestAnimationFrame(frame);
 }
 function pauseWard(g){
@@ -4049,6 +4077,56 @@ function groundArt(h,a){
  }
  return cv;
 }
+// 絵はカードと同じ PNG を使用。キャンバスには描き戻さず、召喚ごとに独立した要素を保つ。
+function drawFriends(g,host,w,h,z,y){
+ if(!host)return;
+ if(!g.actors)g.actors=new Map();
+ const live=new Set(g.units.map(u=>u.id));
+ for(const [id,el] of g.actors){
+  if(live.has(id))continue;
+  el.remove();g.actors.delete(id);
+ }
+ // 同じ列の仲間が重なったときは表示位置だけをずらす。判定には常に u.x を使う。
+ const rows=[[],[],[]],gap=(a,b)=>(a.s+b.s)*.385;
+ for(const u of g.units){
+  const s=u.special?Math.min((u.c>=55?165:148)*z,u.c>=55?254:234,Math.max(105*z,h*.5)):68*z;
+  const x=Math.min(1000-s/2,Math.max(s/2,u.x+u.pulse*35));
+  rows[u.row].push({u,s,x});
+ }
+ for(const row of rows){
+  row.sort((a,b)=>a.x-b.x||b.u.id-a.u.id);
+  for(let i=row.length-2;i>=0;i--){
+   const a=row[i],b=row[i+1];a.x=Math.min(a.x,b.x-gap(a,b));
+  }
+  const span=row.length?row.at(-1).x-row[0].x:0;
+  const room=row.length?1000-row[0].s/2-row.at(-1).s/2:0;
+  const k=span>room?room/span:1;
+  const start=row.length?Math.max(row[0].s/2,row[0].x):0;
+  for(const a of row){
+   const {u,s}=a,x=start+(a.x-row[0].x)*k;
+   let el=g.actors.get(u.id);
+   if(!el){
+    el=document.createElement('div');
+    el.className='wardActor'+(u.special?' royal':'');
+    el.dataset.unit=u.id;el.dataset.c=u.c;
+    el.innerHTML=wardIcon(u.c)+'<i><b></b></i>';
+    el.style.zIndex=(u.special?0:3)+u.row;
+    host.append(el);g.actors.set(u.id,el);
+   }
+   const base=y+(u.row-1)*Math.min(h*.086,43*z)-2;
+   const size=s*Math.min(1,.4+u.age*3),bob=Math.sin(g.t*8+u.id)*s*.038;
+   const px=w/1000;
+   el.style.width=el.style.height=size*px+'px';
+   el.style.transform='translate('+((x-size/2)*px)+'px,'+((base-size)*px)+'px)';
+   const pic=el.firstElementChild,bar=el.lastElementChild;
+   pic.style.transform='translateY('+(bob*px)+'px)';
+   pic.style.opacity=u.hit>0?'.75':'1';
+   bar.hidden=u.hp>=u.max;
+   if(!bar.hidden)bar.firstElementChild.style.width=Math.max(0,100*u.hp/u.max)+'%';
+  }
+ }
+}
+
 function drawLane(ctx,g){
  const cv=ctx.canvas,w=cv.clientWidth,hp=cv.clientHeight;if(!w||!hp)return;
  const dpi=Math.min(2,window.devicePixelRatio||1),h=1000*hp/w,y=.79*h;
@@ -4079,28 +4157,34 @@ function drawLane(ctx,g){
  imageAt('anzu_'+(g.until>clock&&g.right?'happy':'cheer'),74,y-15*z,heroSize,true);
  imageAt('kohaku_idle',142,y+2*z,heroSize*.39,true);
  imageAt('madousho_open',90,y+17*z+2*Math.sin(clock*2),Math.min(106*z,151));
- for(const u of g.units.concat(g.foes).sort((a,b)=>a.row-b.row)){
-  const ally=!!u.c;
-  // 金のカードの絵だけを拡大。判定・射程は従来どおり。
-  const s=u.special?Math.min((u.c>=55?165:148)*z,u.c>=55?254:234,Math.max(105*z,h*.5)):(ally?68:u.boss?110:u.big?86:59)*z;
-  const base=y+(u.row-1)*Math.min(h*.056,28)-2,x=u.special?Math.min(1000-s*.5,Math.max(s*.5,u.x+u.pulse*35)):u.x+(ally?1:-1)*u.pulse*35;
-  const bob=Math.sin(clock*(ally?8:4)+u.id)*s*(ally?.038:.086);
+ drawFriends(g,cv.nextElementSibling,w,h,z,y);
+ for(const u of g.foes.slice().sort((a,b)=>a.row-b.row)){
+  const s=(u.boss?110:u.big?86:59)*z;
+  const base=y+(u.row-1)*Math.min(h*.056,28)-2,x=u.x-u.pulse*35;
+  const bob=Math.sin(clock*4+u.id)*s*.086;
   shade(x,base+1,s*.36);
-  if(u.special||u.boss){
+  if(u.boss){
    const grad=ctx.createRadialGradient(x,base-s/2,0,x,base-s/2,s*.78);
    grad.addColorStop(0,'#fff779dd');grad.addColorStop(1,'#fff77900');ctx.fillStyle=grad;ctx.fillRect(x-s,base-1.4*s,s*2,2*s);
    for(let j=0;j<4;j++)star(x+s*.55*Math.cos(clock+j*1.57),base-s*.5+s*.48*Math.sin(clock+j*1.57),s*.08,'#fff09d');
   }
-  const frame=ally?wardBitmap(u.c):u.boss?'boss_'+g.area:u.fast?'enemy_fast':u.big?'enemy_big':'enemy_small';
+  const frame=u.boss?'boss_'+g.area:u.fast?'enemy_fast':u.big?'enemy_big':'enemy_small';
   ctx.save();if(u.hit>0)ctx.globalAlpha=.7;
-  imageAt(frame,x,base+bob-(ally?0:s*.16),s*Math.min(1,.4+u.age*3));ctx.restore();
+  imageAt(frame,x,base+bob-s*.16,s*Math.min(1,.4+u.age*3));ctx.restore();
   if(u.hp<u.max){
    const bw=s*.53;ctx.fillStyle='#160e20a8';ctx.fillRect(x-bw*.5,base-s*1.16,bw,5*z);
-   ctx.fillStyle=ally?'#67fdd8':'#ffad72';ctx.fillRect(x-bw*.5,base-s*1.16,bw*(u.hp/u.max),4*z);
+   ctx.fillStyle='#ffad72';ctx.fillRect(x-bw*.5,base-s*1.16,bw*(u.hp/u.max),4*z);
   }
  }
  for(const f of g.fx){
   const k=f.age/f.life;
+  if(f.type==='return'){
+   for(let j=0;j<3;j++){
+    const p=Math.max(0,Math.min(1,k*1.3-j*.15));
+    star(f.x+(90-f.x)*p,y-z*(32+Math.sin(p*Math.PI)*55),(12-j*2)*z,'#ffef87',p*3);
+   }
+   continue;
+  }
   if(f.type==='bolt'){star(f.from+(f.x-f.from)*k,y-z*(38+Math.sin(k*3.14)*47),11*z,'#ffe04a',k*4);continue}
   ctx.save();ctx.globalAlpha=1-k;const size=(f.type==='summon'?109:46)*z;
   for(let j=0;j<7;j++){const r=j*2.4;star(f.x+Math.cos(r)*size*k,y-37*z+Math.sin(r)*size*k,8*z,f.type==='gust'?'#94e7ff':j%2?'#fff':'#ffbe26',k+r)}
