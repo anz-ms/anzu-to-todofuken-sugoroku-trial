@@ -1448,13 +1448,10 @@ button,.btn,.tool,.choice,select,input{font-family:inherit}
  .memoryWords small{font-size:clamp(13px,min(4cqw,6.5cqh),20px)}
 }
 
-.guests,.parade{position:absolute;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 5px 3px #43261f66)}
-.guests{left:51%;width:45%;top:14%;height:76%}
+
 .wardIcon{width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
-.guests.pals{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-.guests.pals img:first-child{grid-column:1/-1}
-.parade{inset:14% 4% 4%;flex-wrap:wrap;align-content:center}
-.parade img{width:24%;height:47%}
+
+
 .zdetail .zPal{display:flex;align-items:center;gap:8px}.zPal img{max-height:65px;width:65px}
 .wardOptions small{font-size:clamp(13px,2vw,16px);color:#564020;word-break:normal}
 .wardOptions button{gap:6px;align-content:start}
@@ -1575,7 +1572,7 @@ button,.btn,.tool,.choice,select,input{font-family:inherit}
  .pTile,.wdPlay .pTile{border-radius:12px;height:clamp(86px,16cqh,145px);padding:4px 1px 7px}
  .pTile b{font-size:clamp(13px,3.8cqw,18px)}.pTile small{font-size:clamp(11px,3cqw,15px)}
  .pCost{font-size:12px;padding:0 3px;gap:2px;border-radius:7px}
- .pTile.gold,.wdPlay .pTile.gold{grid-column:span 2;height:clamp(62px,11cqh,104px);grid-template-columns:45% 55%;grid-template-rows:1fr 1fr;padding:3px 4px 6px}
+ .pTile.gold,.wdPlay .pTile.gold{grid-column:span 2;height:clamp(68px,12.8cqh,117px);grid-template-columns:45% 55%;grid-template-rows:1fr 1fr;padding:3px 4px 6px}
  .pTile.gold b{font-size:clamp(11px,3.4cqw,18px);align-self:end}
  .pTile.gold small{align-self:start;font-size:14px}
  .pTile.gold .tilePic,.pTile.gold.empty .glyph{grid-row:1/3;grid-column:1}
@@ -1845,6 +1842,21 @@ button,.btn,.tool,.choice,select,input{font-family:inherit}
  .giftList>div{padding:3px 6px;line-height:1.3}
 }
 .wdDialog .pickInfo .btn{min-width:64px}.wardQ h3{text-wrap:balance}.wdResult .prizeHint{text-wrap:balance}
+
+/* v8.2 */
+.journal .memo p{flex:1;min-width:0}
+.journal .memo img{flex:none;margin-left:auto}
+.journalTools [data-def]{color:#754307}
+.markGold{vertical-align:middle;flex:none}
+.pTile.gold .tilePic{width:100%}
+.cutout.charmBook{--size:min(74cqh,57cqw);--y:calc(51% - var(--size)*.5)}
+.charmBook:before{content:"";position:absolute;inset:-22%;background:radial-gradient(ellipse,#fff5ad 23%,#ffd45785 49%,transparent 71%)}
+.charmBook .piece{position:relative}
+.starRibbon{position:absolute;height:85%;left:65%;top:3%;transform:rotate(-5deg);transform-origin:50% 0;filter:drop-shadow(2px 3px 2px #612a1370)}
+.starRibbon path:not([fill]){fill:#0d403f;stroke:#6a9482;stroke-width:.75}
+.starRibbon path.lit{fill:#fffad5;stroke:#ffd142;filter:drop-shadow(0 0 1.4px gold)}
+
+.charmInk{position:absolute;width:25%;left:21%;top:20%;transform:skewX(-6deg) rotate(-3deg)}
 
 </style>
 </head>
@@ -2525,20 +2537,26 @@ const STORY={
   ['大つむじ','「あんず、きみの 返事を 聞かせて。ぼくが 師匠に とどけるよ」','idle','wind'],
   ['あんず','「鳥取砂丘でね、風が 砂に 絵を かいたよ。その 上に、'+A+'が ちいさな 足あとを つけたの！」','happy','happy'],
   ['ものがたり','あんずの ことばが 金色の 糸に なって、47まいの ページを つなぎました。','book'],
-  ['ものがたり','七つの 地方が 光って、一まいの 地図に 重なっていきます。','gather'],
-  ['あんず','「日本列島が なかまに なった！ これからも いっしょに 旅を しようね」','cheer','japan'],
+  ['あんず','「しおりの 星が 七つとも 光ってる。日本じゅうの ようせいたちが、この 本を まもってくれてるんだね」','cheer','happy'],
   [VOICE,'「つぎの 白い ページは、きみの もの。どんな 旅を 書こうか？」','cast','hint'],
   ['あんず','「同じ 日本の 中に、こんなに いろんな 景色や おいしいものが あるんだね。つぎは どこへ 行こう？」','cheer','happy']
  ]
 };
 function arriveScene(a){return {a,rows:[['あんず','「'+STORY.arrive[a]+'」',a===7?'think':'idle',a===7?'wind':'hint'],[VOICE,'「'+STORY.words[a]+'」','cast','idle']],next:'地図へ'}}
 function memoryScene(a){
- const friends=a===0?[
- ['あんず','「見て、'+A+'！ ページから 小さな 足が 出てきたよ！」','think','hint'],
- [VOICE,'「よく 知っている 土地は、きみの 力に なる。今度は みんなで 本を まもってごらん」','cast','pals'],
- ['あんず','「9つの 県と 中部地方が なかまに なったよ！ おまけの『ページまもり』で 会えるね」','cheer','local']
- ]:[['あんず','「'+areaName(a)+'も なかまに なったよ！ どんな 力を もっているのかな？」','happy','local']];
- return {a,rows:[['あんず','「'+STORY.reply[a]+'」','happy','happy'],...friends,['旅の 本',areaName(a)+'の ページに 色が もどりました。'+(trialLocked(a+1)?'ここまでの 旅を きろくしよう。':STORY.clear[a]),'run']],next:trialLocked(a+1)?'きろくへ':'すすむ'}}
+ const charm=a===0?[
+  ['あんず','「あれっ、金の しおりだ。『ページまもり』……師匠の 字だ！」','think','hint'],
+  [VOICE,'「『ページまもり』の まほうが 目を さましたね。ようせいたちが、風から 本を まもってくれるよ」','talisman']
+ ]:[['旅の 本',[
+  '',
+  '琵琶湖の 波が きらり。金の しおりに、二つめの 星が ともりました。',
+  '砂の 上の 小さな 足あとが、しおりの 三つめの 星に なりました。',
+  '灯台の 光が 海を わたって、しおりの 四つめの 星を ともしました。',
+  '草原を わたる 風が 本を めくると、五つめの 星が 光りました。',
+  '松島の 海に きらめく 光が、しおりの 六つめの 星に なりました。',
+  '波が 引いた あとの 砂浜が、きらり。しおりに 七つめの 星が ともりました。'
+ ][a],'talisman']];
+ return {a,rows:[['あんず','「'+STORY.reply[a]+'」','happy','happy'],...charm,['旅の 本',areaName(a)+'の ページに 色が もどりました。'+(trialLocked(a+1)?'ここまでの 旅を きろくしよう。':STORY.clear[a]),'run']],next:trialLocked(a+1)?'きろくへ':'すすむ'}}
 // 紙のすきまを抜ける風たちは、師匠から手紙を預かっている。
 const WIND_NOTES=[
  ['雪の 中の 三角屋根を おぼえているかい？ どの 県で 何を 見たか、地図を たどってみよう。','白川郷の 屋根を 思い出して、本を 立ててごらん。本の 背を 上に すると、何に 見えるかな？'],
@@ -2563,6 +2581,21 @@ function letterEnding(a){
  return [LETTER_FROM+'の つづき','「'+WIND_NOTES[a][1]+'」','cast','wind'];
 }
 
+function charmBook(count){
+ const stars=Array.from({length:7},(_,i)=>`<path transform="translate(17,${15+16*i})" class="${i<count?'lit':''}" d="M0 -7 2 -2 7 -2 3 1 4 6 0 3.5 -4 6 -3 1 -7 -2 -2 -2Z"/>`).join('');
+ return `<div class="cutout bookProp charmBook" style="--x:50%">${img('madousho_open.png','piece')}
+ <svg class="charmInk" aria-hidden="true" viewBox="0 0 100 88" fill="#703713" font-size="27" font-weight="bold" text-anchor="middle">
+ <path d="M7 9H39M61 9H93M8 81H39M61 81H92" stroke="#b87728" stroke-width="2"/>
+ <path d="M50 2L56 9 50 16 44 9ZM50 77 55 81 50 85 45 81Z" fill="#bd791d"/>
+ <text x="50" y="40">ページ</text><text x="50" y="70">まもり</text></svg>
+ <svg class="starRibbon" viewBox="0 0 34 136" aria-hidden="true">
+ <defs><linearGradient id="ribbonGold"><stop stop-color="#cc7e17"/><stop offset=".25" stop-color="#ffe485"/><stop offset=".64" stop-color="#ffcf53"/><stop offset=".88" stop-color="#ffea83"/><stop offset="1" stop-color="#bc6b0b"/></linearGradient></defs>
+ <path d="M1 2Q17 -1 33 2V134L17 122 1 134Z" fill="url(#ribbonGold)" stroke="#894503" stroke-width="1.3"/>
+ <path d="M6 5H28V124L17 115 6 124Z" fill="#145651" stroke="#8f5117"/>${stars}</svg></div>`;
+}
+function bookmarkIcon(){
+ return '<svg class="markGold" width="20" height="24" aria-hidden="true" viewBox="0 0 22 26"><path d="M3 2H19V24L11 18 3 24Z" fill="#ffcf50" stroke="#904d0d" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 4 12.5 8 17 8.4 13.5 11.4 14.7 16 11 13.5 7.3 16 8.5 11.4 5 8.4 9.5 8Z" fill="#145651"/></svg>';
+}
 function showStory(scene,done){
  const pro=scene===STORY.prologue,end=scene===STORY.ending,a=scene.a??-1,rows=scene.rows||scene;
  let i=0;
@@ -2582,10 +2615,7 @@ function showStory(scene,done){
   let parts='';
   if(pose==='papers')parts=[25,50,75].map((x,k)=>doll('page_card','leaf leaf'+k,x)).join('');
   else if(pose==='book')parts=doll('madousho_open','bookProp',50);
-  else if(pose==='gather')parts='<div class="parade">'+legends.slice(0,7).map((_,j)=>wardIcon(48+j)).join('')+'</div>';
-  else if(['pals','local','japan'].includes(companion)){
-   parts=doll('anzu_'+pose,'lead '+pose,24)+'<div class="guests '+companion+'">'+(companion==='pals'?[17,16,18].map(wardIcon).join(''):wardIcon(companion==='japan'?55:48+a))+'</div>';
-  }
+  else if(pose==='talisman')parts=charmBook(a+1);
   else if(pose==='run')parts=doll('kohaku_run','running',49);
   else{
     const wind=companion==='wind';
@@ -2867,7 +2897,7 @@ function review(a){
    return `<button class="node" data-item="${i}" ${enabled?'':'disabled'}><span>${done?'✓':enabled?'▶':glyph('pad')}</span>${item.t}<small>${done&&item.id==='ta'&&best.t?best.t+'びょう':done?'クリア':enabled?'つぎは これ':''}</small></button>`;
  }).join('');
  if(a<7)h=`<button data-item="remember"><span>${glyph('book')}</span>おぼえる<small>${resume?'つづきから':prep?'つぎは これ':'もう一度'}</small></button>`+h;
- if(a!==7)h+=`<button data-item="def" ${sideOpen(a)?'':'disabled'}><span>${sideOpen(a)?glyph('flag'):glyph('pad')}</span>ページまもり<small>${sideOpen(a)?'★'.repeat(record.stars||0):'中部クリアで 登場'}</small></button>`;
+ if(a!==7)h+=`<button data-item="def" ${sideOpen(a)?'':'disabled'}><span>${sideOpen(a)?bookmarkIcon():glyph('pad')}</span>ページまもり<small>${sideOpen(a)?'★'.repeat(record.stars||0):'中部クリアで 登場'}</small></button>`;
  paperMenu(areaName(a),'<div class="areaList lessons">'+h+'</div>',v=>{if(v==='remember'){if(prep)openNode(a,0);else rememberArea(a)}else if(v==='def'){if(sideOpen(a))showDefHome(stageLimit(),()=>showMap(a))}else if(nodeOpen(a,+v))openNode(a,+v)});
 }
 function showMap(requested){
@@ -2892,13 +2922,13 @@ function showMap(requested){
    <section class="journal">
     <div class="view place${a}">${img(AREA_IMG[a]+'.webp','vista')}${img(goal?'anzu_cheer.png':'anzu_idle.png','traveler')}<h2>${areaName(a)}<small>${stopName(a)}</small></h2></div>
     <div class="local">
-     <div class="memo">${img('kohaku_hint.png','')}<p>${note}</p></div>
+     <div class="memo"><p>${note}</p>${img('kohaku_hint.png','')}</div>
      ${goal?'':`<div class="localCount">本に もどった ページ <b>${got.length} / ${cs.length} まい</b></div><div class="pages">${pages}</div>`}
     </div>
     <div class="nextLesson">
      <h3>${current?'<small>つぎは</small>':''}${focusTitle}</h3><p>${desc}</p>
      <button class="btn primary big" data-n="cur">${start}${glyph('play')}</button>
-     <div class="journalTools"><button data-review>${glyph('book')}学習を えらぶ</button>${sideOpen(a)?'<button data-def>'+glyph('flag')+'ページまもり</button>':''}</div>
+     <div class="journalTools"><button data-review>${glyph('book')}学習を えらぶ</button>${sideOpen(a)?'<button data-def>'+bookmarkIcon()+'ページまもり</button>':''}</div>
     </div>
    </section></main>`;
  screen(html);bindTools();
@@ -3444,7 +3474,7 @@ function finishQuiz(timeUp){
     const first = markClear(a, 'page');
     h = `${img('madousho_open.png', 'char')}<h2>${areaName(a)}の ページが 本に もどった！</h2>
       <div class="redo-list">${DATA.areas[a].prefs.map(c => `<div class="redo-item done"><span>${pname(c)}</span><small>${R(P(c).ms.n, P(c).ms.y)} ・ ${R(P(c).mb[0].n,P(c).mb[0].y)}</small></div>`).join('')}</div>
-      <p>${first ? 'ページの なかまが そろったよ！ ' : ''}ページずかんで くわしく 見られるよ。</p>`;
+      <p>${first ? '地図に 色が もどったよ！ ' : ''}ページずかんで くわしく 見られるよ。</p>`;
     btns = '<button class="btn primary" data-r="map">地図へ ▶</button><button class="btn" data-r="zukan">ずかんを 見る</button>';
   } else if (o.mode === 'ta'){
     const pass = !timeUp && o.ok >= o.qs.length;
@@ -3550,7 +3580,7 @@ function wardBitmap(c){
  const big=c>47,a=big?c-48:P(c).a,jp=c>=55;
  const list=jp?DATA.prefs.map(p=>p.c):big?DATA.areas[a].prefs:[c];
  const [x,y,w,h]=jp?[0,0,1000,990]:big?areaBox(a):P(c).sb;
- const scale=Math.min(119/w,(big?105:114)/h),ox=80-(x+w/2)*scale,oy=(big?81:74)-(y+h/2)*scale;
+ const scale=Math.min((big?131:119)/w,(big?113:114)/h),ox=80-(x+w/2)*scale,oy=(big?81:74)-(y+h/2)*scale;
  const mat=new DOMMatrix([scale,0,0,scale,ox,oy]),ink='#522e21',paths=[];
  function add(k,d,m=mat){
   if(!d)return;
@@ -4050,8 +4080,10 @@ function drawLane(ctx,g){
  imageAt('kohaku_idle',142,y+2*z,heroSize*.39,true);
  imageAt('madousho_open',90,y+17*z+2*Math.sin(clock*2),Math.min(106*z,151));
  for(const u of g.units.concat(g.foes).sort((a,b)=>a.row-b.row)){
-  const ally=!!u.c,s=(ally?(u.special?105:68):(u.boss?110:u.big?86:59))*z;
-  const base=y+(u.row-1)*Math.min(h*.056,28)-2,x=u.x+(ally?1:-1)*u.pulse*35;
+  const ally=!!u.c;
+  // 金のカードの絵だけを拡大。判定・射程は従来どおり。
+  const s=u.special?Math.min((u.c>=55?165:148)*z,u.c>=55?254:234,Math.max(105*z,h*.5)):(ally?68:u.boss?110:u.big?86:59)*z;
+  const base=y+(u.row-1)*Math.min(h*.056,28)-2,x=u.special?Math.min(1000-s*.5,Math.max(s*.5,u.x+u.pulse*35)):u.x+(ally?1:-1)*u.pulse*35;
   const bob=Math.sin(clock*(ally?8:4)+u.id)*s*(ally?.038:.086);
   shade(x,base+1,s*.36);
   if(u.special||u.boss){
@@ -4170,7 +4202,7 @@ function showShapeHome(){
 function showEnding(){
   if (CONFIG.trial) return showTrialEnd();
   screen(`<div class="ending"><div class="stage">${img('ending_scene.webp', 'bg')}</div><div class="plate"><h2>日本一周 クリア！</h2>
-    <p>旅の 本が 完成！ 日本列島が なかまに なったよ。<br>こんどは どこへ 行ってみたい？ ずかんで さがしてみよう。</p>
+    <p>47まいの ページが そろって、旅の 本が 完成したよ！<br>こんどは どこへ 行ってみたい？ ずかんで さがしてみよう。</p>
     <div class="row"><button class="btn primary" data-f="map">地図へ ▶</button><button class="btn" data-f="zukan">ずかん</button><button class="btn" data-f="title">タイトルへ</button></div></div></div>`);
   on('[data-f]', function(){ ({ map: showMap, zukan: () => showZukan(), title: showTitle })[this.dataset.f](); });
 }
@@ -4225,7 +4257,7 @@ function showTrialEnd(){
     ${img(done ? 'anzu_cheer.png' : 'anzu_happy.png', 'char')}
     <h2>${done ? '体験版 クリア！' : '体験版は ここまで'}</h2>
     <p>${done ? '中部地方の ページ 9まいを あつめて、風の 試練を こえたね！' : '体験版で あそべるのは 中部地方 だけです。'}<br>製品版では 47都道府県 ぜんぶを 旅できるよ。</p>
-    ${done?'<button class="btn primary" data-demo-ward>ページまもりで あそぶ ▶</button>':''}
+    ${done?'<button class="btn primary" data-demo-ward>'+bookmarkIcon()+'ページまもりで あそぶ ▶</button>':''}
     ${done ? `<div class="trial-box key"><strong><span aria-hidden="true">🔑</span> ひきつぎの じゅもん</strong><div class="code" id="tcode">${code}</div>
       製品版の「せってい」→「体験版の きろくを ひきつぐ」で 入れると、<strong>近畿地方から つづき</strong>を あそべます。紙に メモしておこう。</div>` : ''}
     <div class="row"><button class="btn primary" data-r="map">地図へ ▶</button><button class="btn" data-r="title">タイトルへ</button></div>
