@@ -1656,6 +1656,196 @@ button,.btn,.tool,.choice,select,input{font-family:inherit}
 }
 @media(min-width:671px){.hostAnzu{height:95%;bottom:1%}}
 
+/* v8.1 */
+.trail5{display:flex;align-items:center;gap:10px;position:relative;isolation:isolate}
+.trail5:before{content:'';height:3px;background:#fffbe8bf;position:absolute;inset:calc(50% - 1.5px) 8px auto;z-index:-1}
+.trail5 i{display:grid;place-items:center;border-radius:50%;width:22px;height:22px;color:#fff0ba;background:#143449;border:2px solid #ffedbb;font:bold 14px/1 sans-serif;text-shadow:none}
+.trail5 .done{background:#057761;color:#fff}
+.trail5 .here{background:#ffc044;box-shadow:0 0 0 3px #e2912f85;color:#472b0c;border-color:#fffbcd}
+@container (max-height:275px){.vistaText{gap:6px}.trail5 i{height:17px;width:17px;font-size:12px}}
+@container (max-height:170px){.trail5{display:none}}
+.wdPlay.preparing .pTile.ready{border-color:#30bd99;box-shadow:inset 0 0 0 2px #9ff4ca,0 3px #066958,0 0 7px #51efd3}
+.wdPlay.preparing .pTile.ready small{color:#075842}
+.wdPlay .pTile.waiting:not(.gold) .tileFill{background:#178fc5}
+.wdPlay .pTile.ready.gold{background:radial-gradient(ellipse,#fffed9 24%,#ffcf40 80%);color:#412300}
+.skyTip{pointer-events:none;line-height:1.5}
+.skyHUD{top:2.5%}
+.pauseTips{background:#f8ebcb;border-radius:13px;padding:10px;color:#593e20;text-align:left}
+.wdRest{gap:11px}
+@media(max-width:670px) and (orientation:portrait){.skyTip{top:clamp(68px,20%,90px);padding:4px 6px;font-size:clamp(12px,3.6cqw,16px)}}
+@media(max-height:540px) and (orientation:landscape){.wdRest{gap:6px}.wdRest .btn{min-height:38px;padding:4px}.pauseTips{font-size:14px;padding:5px}}
+/* ステージの道 */
+.stageList .stageRow{grid-template-columns:1.1fr 2fr;margin-top:10px;gap:12px}
+.stageList .stageRow .stagePlace{display:grid;grid-template-columns:64px auto;gap:1px 10px;align-items:center;line-height:1.15}
+.stagePlace img{grid-row:span 2;object-fit:cover;width:64px;height:55px;border-radius:10px;border:1px solid #bfa470}
+.stagePlace b{font-size:17px;line-height:1.4}
+.stagePlace small{color:#875111;font-weight:bold;font-variant-numeric:tabular-nums}
+.stageRow.closed .stagePlace img{filter:grayscale(.75)}
+.stageList .steps5 button{height:55px;font-size:19px}
+.stageList .steps5 button .glyph{width:14px;height:14px;opacity:.8}
+.stageList .steps5 button:disabled{color:#675f4d;opacity:.88;border-color:#ded6c6}
+.stageList .steps5 button:last-child:enabled{border-color:#c78b1e}
+.stageList .steps5 button.at{background:#076556;color:white}
+.stageList .steps5 button.at small{color:#ffdc6f}
+.stageList footer{justify-content:space-between}
+@media(max-width:720px){
+ .stageList .stageRow{display:block;margin-top:12px}
+ .stageList .stageRow .stagePlace{grid-template-columns:40px 1fr auto;margin-bottom:4px;gap:6px}
+ .stagePlace b{font-size:15px}.stagePlace img{width:40px;height:30px;grid-row:auto}
+ .stageList .steps5 button{height:46px;font-size:16px}
+ .stageList .steps5 button small{font-size:10px}
+}
+/* 編成 */
+.rosterBar{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#174b47;min-height:34px}
+.rosterBar select{font-family:inherit;font-weight:bold;font-size:16px;padding:4px 6px;max-width:58%;border:1.5px solid #ae935d;border-radius:10px;min-height:39px;background:#fff9e7;color:#4a361e}
+.pickGrid button small{font-size:13px;display:flex;align-items:center;justify-content:center;gap:4px;color:#365058;line-height:1.5;white-space:nowrap}
+.pickGrid button small .glyph{width:15px;height:15px;color:#79664d}
+.pickGrid em{background:#145e80;color:#fff;border-radius:8px;font-size:12px;padding:0 5px;font-style:normal;line-height:1.4}
+.pickGrid button.rare:not(.mystery):not(.inspect){background:linear-gradient(#fffdf0,#ffecaf);border-color:#c5902f}
+.pickGrid button.rare small{color:#784907}
+.pickGrid button b{font-size:clamp(14px,1.4vw,17px)}
+.pickGrid button.rare b{font-size:clamp(12px,1.38vw,16px)}
+.pickGrid button:focus-visible,.pickSlots button:focus-visible{outline-offset:-3px}
+.pickInfo{min-height:110px}
+.pickInfo span{font-size:16px}
+.pickInfo p{font-size:16px}
+.pickSlots button.active{background:#bff8e7;box-shadow:inset 0 0 0 2px #016957}
+.pickSlots button.gold.active{background:#fff0a6}
+@media(min-width:671px) and (max-width:800px){.pickGrid{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:670px){
+ .pickInfo{min-height:97px}.pickInfo p,.pickInfo span{font-size:13px}
+ .rosterBar{font-size:14px}
+ .pickGrid button b{font-size:14px}.pickGrid button.rare b{font-size:12px}
+ .pickGrid button small{font-size:12px}
+ .pickGrid button i{width:17px;height:17px;font-size:12px}
+}
+@media(max-width:359px) and (orientation:portrait){
+ .pickGrid button.rare b,.pickGrid button b{font-size:11px}
+ .rosterBar select{font-size:14px;padding:3px}.rosterBar{font-size:13px}
+ .pickGrid button small{font-size:11px}.pickGrid button{padding:2px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .pickInfo{min-height:49px;padding:2px 6px}.pickInfo span{display:inline;font-size:13px}.pickInfo p{font-size:13px}
+ .pickGrid{grid-auto-rows:94px;grid-template-columns:repeat(5,1fr)}
+ .pickGrid button b,.pickGrid button.rare b{font-size:12px}
+ .rosterBar select{min-height:30px;font-size:14px}.rosterBar{font-size:14px;min-height:27px}
+ .wdDialog:has(.pickGrid){height:calc(100dvh - 14px)}
+ .wdModal:has(.pickGrid){padding:5px}
+}
+/* ごほうび */
+.shapeHall .home-rec{justify-content:center;gap:10px}
+.shapeHall .home-hero{background:radial-gradient(ellipse at top,#ffeeb0,#fffbed 70%);padding:22px 12px}
+.shapeSample{display:flex;align-items:end;justify-content:center;gap:12px}
+.shapeSample .sil{width:clamp(104px,20vh,174px);height:clamp(104px,20vh,174px)}
+.shapeSample img{height:clamp(75px,14vh,125px);width:auto}
+.bestNow,.giftList>div{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.bestNow strong{font-size:32px;line-height:1.1;color:#0a6a59}
+.bestNow small{font-size:16px}
+.bestNow span{margin-left:auto;font-weight:bold;font-size:15px}
+.giftList{display:grid;gap:6px}
+.giftList>div{background:#f6edd4;border-radius:12px;border:1px solid #d4c499;padding:7px;line-height:1.4}
+.giftList>div div{flex:1}
+.giftList b{font-size:16px;color:#69411d}
+.giftList small{display:block;font-size:14px;font-weight:500}
+.giftList>div> :first-child{width:46px;height:46px;flex:none}
+.giftList .glyph:first-child{background:#153b4b;color:#ffdd82;padding:10px;border-radius:50%}
+.giftList>div.earned{background:#dff4dd;border-color:#88b19c}.giftList .earned b{color:#0f5547}
+.giftList i{font-weight:bold;font-style:normal;background:#076655;color:white;border-radius:50%;width:23px;height:23px;text-align:center}
+@media(max-width:740px){
+ .shapeHall .home-rec,.shapeHall .home-hero{padding:10px;gap:7px}
+ .bestNow strong{font-size:23px}.bestNow span{font-size:13px}.bestNow{gap:5px}
+ .shapeHall .home-hero h2{font-size:22px}.shapeHall .home-hero p{font-size:15px;line-height:1.45}
+ .shapeHall .home-hero .btn{min-height:45px;padding:5px}
+ .shapeSample .sil{width:80px;height:80px}.shapeSample img{height:64px}
+ .giftList>div{padding:4px;gap:6px}.giftList b{font-size:14px}.giftList small{font-size:12px}
+ .giftList>div> :first-child{width:38px;height:38px}
+ .shapeHall .home-rec h3{padding:5px 9px;font-size:15px}
+}
+/* 風の門の絵はがき */
+.result.wdResult{width:min(100%,760px);gap:clamp(10px,2vh,18px);padding:clamp(10px,2.7vh,24px)}
+.wdResult .postcard{position:relative;width:100%;flex:none;isolation:isolate;height:clamp(126px,28dvh,234px);border-radius:15px;overflow:hidden;background:#133341;border:2px solid #bc8e53}
+.postcard .wideView{z-index:-2}
+.postcard:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#14293102 8%,#062333dd 68%);z-index:-1}
+.postcard .heroEnd,.postcard .catEnd{position:absolute;bottom:-2%;height:99%;width:30%;left:5%;object-fit:contain;object-position:center bottom;filter:drop-shadow(2px 2px 2px #35231361)}
+.postcard .catEnd{width:12%;height:47%;bottom:3%;left:3%}
+.postcard>div{position:absolute;inset:0 3% 0 35%;display:flex;gap:7px;align-items:center;justify-content:center;flex-direction:column;color:#ffe29a;text-shadow:0 2px 4px #092531}
+.wdResult .postcard h2{font-size:clamp(20px,3.3vw,33px);color:white;line-height:1.4}
+.prizeRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:10px}
+.prizeRow div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#f4eddc;border:1px solid #cdbf9b;border-radius:14px;padding:7px 2px}
+.prizeRow div.won{background:linear-gradient(#fff7d9,#ffe6a1);border-color:#d9a646}
+.prizeRow i{font:normal clamp(22px,4.8vh,40px)/1.05 sans-serif;color:#827e76}
+.prizeRow .won i{color:#df840a;text-shadow:0 2px #fff,0 -1px #8f5506}
+.prizeRow small{font-size:clamp(13px,2.2vw,17px);color:#624725;font-weight:bold}
+.prizeRow b{font-size:clamp(14px,2.4vw,21px);color:#153c43}
+.prizeActions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:4px}
+.prizeActions [data-advance]{grid-column:span 2}
+.prizeActions .btn{padding:6px;font-size:clamp(15px,2.5vw,20px)}
+.wdResult .prizeHint{font-weight:bold;color:#145544;font-size:clamp(14px,2.1vw,18px);line-height:1.55;word-break:normal}
+@media(max-width:540px){
+ .result.wdResult{gap:11px;padding:10px}
+ .wdResult .postcard{height:clamp(120px,22dvh,184px)}
+ .wdResult .postcard h2{font-size:clamp(17px,4.7vw,22px)}
+ .postcard>div{font-size:14px}
+ .prizeRow{gap:5px}.prizeActions{gap:8px}
+ .prizeActions .btn{min-height:46px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .result.wdResult{display:grid;grid-template-columns:35% 1fr;padding:8px;gap:6px 10px;align-content:center}
+ .wdResult .postcard{grid-row:1/4;height:100%}
+ .postcard>div{inset:5px 3% auto;gap:3px;font-size:13px}
+ .wdResult .postcard h2{font-size:16px}
+ .postcard .heroEnd{height:64%;width:58%;left:16%}.postcard .catEnd{left:58%;width:25%;height:33%}
+ .postcard:before{background:linear-gradient(#082738ee,#14384222)}
+ .prizeRow{gap:6px}.prizeRow div{padding:2px}.prizeRow small{font-size:12px}.prizeRow b{font-size:14px}
+ .prizeActions{gap:6px}.prizeActions .btn{font-size:14px;min-height:34px;padding:3px}
+ .wdResult .prizeHint{font-size:13px}
+}
+.wdDialog:has(.stageList){display:flex;flex-direction:column;overflow:hidden;gap:0}
+.stageList{overflow:auto;overscroll-behavior:contain;padding:0 4px 8px}
+.stageList .stageRow:first-child{margin-top:0}
+.pickInfo>div{min-width:0;flex:1}
+.pickInfo .btn{flex:none}
+@media(max-height:650px) and (min-width:740px){.result.wdResult{gap:8px;padding:12px}.wdResult .postcard{height:25dvh}}
+@media(max-height:540px) and (orientation:landscape){
+ .wdDialog:has(.pickGrid){display:grid;grid-template-columns:40% minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:5px 10px}
+ .wdDialog:has(.pickGrid) .menuTitle{grid-column:1;grid-row:1}
+ .wdDialog:has(.pickGrid) .menuTitle h2{font-size:15px}
+ .wdDialog:has(.pickGrid) .menuTitle button{padding:2px 5px;font-size:13px}
+ .pickSlots{grid-row:2;grid-column:1;gap:3px;height:clamp(36px,11dvh,52px)}
+ .pickSlots button{border-radius:6px}
+ .pickInfo{grid-column:1;grid-row:3;display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:center;padding:6px}
+ .pickInfo>div{flex:none}.pickInfo b,.pickInfo span{display:block;margin-right:0}
+ .pickInfo .btn{width:100%;padding:3px;min-height:36px;font-size:15px}
+ .rosterBar{grid-row:1;grid-column:2}.pickGrid{grid-column:2;grid-row:2/4;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(94px,31dvh,120px)}
+ .stageList .stageRow{display:grid;grid-template-columns:1fr 1.65fr;margin-top:7px}
+ .stageList .stageRow .stagePlace{grid-template-columns:50px auto;gap:0 6px}
+ .stagePlace img{width:50px;height:43px;grid-row:span 2}.stagePlace b{font-size:14px}
+ .shapeHall.home{grid-template-columns:minmax(0,1fr) minmax(260px,1.1fr);gap:8px}
+ .shapeHall .home-rec,.shapeHall .home-hero{padding:6px 9px;gap:5px}
+ .shapeHall .home-rec h3{font-size:14px;padding:2px 8px}
+ .shapeHall .home-hero .btn,.shapeHall .home-rec .btn{min-height:35px;padding:2px;font-size:16px}
+ .shapeSample .sil,.shapeSample img{height:clamp(45px,18dvh,85px)}
+ .shapeHall .home-hero p{font-size:14px;line-height:1.4}
+ .shapeHall .home-hero h2{font-size:20px}
+ .shapeHall .bestNow strong{font-size:20px}
+ .bestNow{font-size:14px}.bestNow span{font-size:12px}
+ .giftList>div{gap:5px;padding:2px 4px;line-height:1.27}
+ .giftList>div> :first-child{height:34px;width:34px}
+ .giftList .glyph:first-child{padding:6px}
+ .giftList b{font-size:13px}.giftList small{font-size:12px}
+ .giftList{gap:3px}
+}
+@media(max-height:640px) and (orientation:portrait){
+ .shapeHall .home-hero{display:grid;grid-template-columns:62px 1fr;gap:5px;padding:8px}
+ .shapeSample{grid-row:1/3}.shapeSample .sil{width:60px;height:60px}.shapeSample img{display:none}
+ .shapeHall .home-hero h2{font-size:18px}.shapeHall .home-hero p{font-size:14px}
+ .shapeHall .home-hero .btn{grid-column:1/3;min-height:40px;padding:2px;font-size:17px}
+ .shapeHall .home-rec{gap:5px;padding:7px}.shapeHall .home-rec .btn{min-height:36px;padding:2px}
+ .bestNow span{font-size:12px}.shapeHall .bestNow strong{font-size:20px}
+ .giftList>div{padding:3px 6px;line-height:1.3}
+}
+.wdDialog .pickInfo .btn{min-width:64px}.wardQ h3{text-wrap:balance}.wdResult .prizeHint{text-wrap:balance}
+
 </style>
 </head>
 <body>
@@ -3297,7 +3487,7 @@ function finishQuiz(timeUp){
     h = `${charImg(sc >= 60)}<h2>${timeUp ? 'じかん ぎれ！' : 'おしまい！'}</h2><div class="big">${sc}<small>点</small></div>
       <p>${nb ? '🎉 ベスト きろく！' : `ベストは ${S.shapeBest}点`}　しょうごう：<strong>${rk[1]}</strong>${sc >= 60 ? "" : "（60点 いじょうで しょうごうが もらえる）"}</p>`;
     if(nb && sc>=60)h+='<p>'+(sc>=100?(finishTrip()?'金の日本列島が なかまに なったよ！':'日本一周で 金の日本列島が なかまに なるよ！'):sc>=80?'ページまもりの 力が 20％アップ！':'チャージ時間が 10％短く なったよ！')+'</p>';
-    btns = '<button class="btn primary" data-r="sagain">もう一度</button><button class="btn" data-r="shome">もどる</button>';
+    btns = '<button class="btn primary" data-r="sagain">もう一度</button><button class="btn" data-r="shome">もどる</button>'+(wardOpen()?'<button class="btn" data-r="guard">ページまもり</button>':'');
   }
   screen(`${topbar(o.mode === 'shapeTA' ? 'かたちあて' : areaName(a), '')}<main class="main"><div class="result ${o.mode==='battle'?'windResult':''}">${h}<div class="row">${btns}</div></div></main>`, true);
   on('[data-r]', function(){
@@ -3308,6 +3498,7 @@ function finishQuiz(timeUp){
     if (r === 'won') onNext();
     if (r === 'sagain') startQuiz({ mode: 'shapeTA', area: null });
     if (r === 'shome') showShapeHome();
+    if(r==='guard'&&wardOpen())showDefHome();
   });
 }
 
@@ -3465,11 +3656,14 @@ function showStagePicker(n,go){
  function fill(){
   const begin=page*40;
   host.innerHTML=Array.from({length:CONFIG.trial?1:8},(_,k)=>{
-   const i=begin+5*k+1;
-   return `<div><b>${groundNames[k]}</b><div>${Array.from({length:5},(_,j)=>{
-    const v=i+j;
-    return `<button class="${v===n?'at':''}" data-stage="${v}" ${v>max?'disabled':''}>${v}${S.seen['stars'+v]?'<small>'+'★'.repeat(S.seen['stars'+v])+'</small>':v<=S.defBest?'<small>✓</small>':''}</button>`}).join('')}</div></div>`
+   const i=begin+5*k+1,stars=Array.from({length:5},(_,j)=>S.seen['stars'+(i+j)]||0).reduce((a,b)=>a+b,0);
+   return `<div class="stageRow ${max<i?'closed':''}"><div class="stagePlace">${img(AREA_IMG[k]+'.webp','')}<b>${groundNames[k]}</b><small>★ ${stars} / 15</small></div><div class="steps5">${Array.from({length:5},(_,j)=>{
+    const v=i+j,s=S.seen['stars'+v];
+    return `<button class="${v===n?'at':''}" data-stage="${v}" ${v>max?'disabled':''} aria-label="ステージ ${v}${s?' 星'+s+'つ':''}">${v}${s?'<small>'+'★'.repeat(s)+'</small>':v<=S.defBest?'<small>✓</small>':v>max?glyph('pad'):''}</button>`}).join('')}</div></div>`
   }).join('')+(page||max>40?`<footer><button data-shift="-1" class="btn" ${!page?'disabled':''}>前へ</button><button data-shift="1" class="btn" ${max<=begin+40?'disabled':''}>つぎへ</button></footer>`:'');
+  const dialog=host,target=host.querySelector('.at');
+  dialog.scrollTop=0;
+  if(target)requestAnimationFrame(()=>{if(!target.isConnected)return;const bottom=target.getBoundingClientRect().bottom-dialog.getBoundingClientRect().bottom;if(bottom>0)dialog.scrollTop+=bottom+8});
  }
  fill();host.onclick=e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
@@ -3479,8 +3673,10 @@ function showStagePicker(n,go){
 }
 function showRoster(slot,onChange){
  const team=teamOf();
- const {m,close}=wardDialog('なかまを えらぶ','<div class="pickSlots"></div><div class="pickInfo"></div><div class="pickGrid"></div>');
- const host=$('.pickGrid',m);
+ const {m,close}=wardDialog('なかまを えらぶ',`<div class="pickSlots"></div><div class="pickInfo"></div>
+ <div class="rosterBar"><strong></strong><select data-region aria-label="地方で しぼる"><option value="-1">すべての 地方</option>${DATA.areas.map((a,i)=>`<option value="${i}">${a.n}</option>`).join('')}</select></div>
+ <div class="pickGrid"></div>`);
+ const host=$('.pickGrid',m),filter=$('[data-region]',m),bar=$('.rosterBar strong',m);
  function inspect(c){
   const ok=hasWard(c),s=wardStat(c),already=team.indexOf(c),same=already===slot||already>=0&&!team[slot];
   const label=!ok?'まだだよ':same?'えらんだよ':already>=0?'入れかえ':'決定';
@@ -3490,13 +3686,28 @@ function showRoster(slot,onChange){
   $$('[data-pal]',m).forEach(b=>b.classList.toggle('inspect',+b.dataset.pal===c));
  }
  function draw(){
-  $('.pickSlots',m).innerHTML=team.map((c,i)=>`<button class="${slot===i?'active':''} ${i>3?'gold':''}" data-spot="${i}" aria-label="${i+1}番の わく">${c?wardIcon(c):glyph('pad')}</button>`).join('');
-  host.innerHTML=wardIDs.filter(c=>(c>47)===(slot>=4)).sort((a,b)=>Number(hasWard(b))-Number(hasWard(a))).map(c=>`<button data-pal="${c}" class="${hasWard(c)?'':'mystery'}">${wardIcon(c)}<b>${wardShort(c)}</b>${team.includes(c)?'<i>✓</i>':''}</button>`).join('');
-  host.scrollTop=0;inspect(team[slot]||wardIDs.find(c=>c>47&&!team.includes(c))||48);
+  const gold=slot>=4;
+  $('.pickSlots',m).innerHTML=team.map((c,i)=>`<button class="${slot===i?'active':''} ${i>3?'gold':''}" data-spot="${i}" aria-pressed="${slot===i}" aria-label="${i+1}番の わく ${c?c>47?legends[c-48][0]:P(c).n:'空き'}">${c?wardIcon(c):glyph('pad')}</button>`).join('');
+  filter.hidden=gold;
+  const ids=wardIDs.filter(c=>gold?c>47:c<48&&(+filter.value===-1||P(c).a===+filter.value)).sort((a,b)=>Number(hasWard(b))-Number(hasWard(a)));
+  bar.textContent=(gold?'金の なかま':'都道府県')+'　'+ids.filter(hasWard).length+' / '+ids.length;
+  host.innerHTML=ids.map(c=>{
+   const ok=hasWard(c),s=wardStat(c);
+   return `<button data-pal="${c}" class="${ok?'':'mystery'} ${gold?'rare':''}">${wardIcon(c)}<b>${wardShort(c)}</b>
+    <small>${ok?gold?s.type:s.type+' <em>'+s.cost+'</em>':glyph('pad')}</small>${team.includes(c)?'<i>✓</i>':''}</button>`;
+  }).join('');
+  const selected=ids.includes(team[slot])?team[slot]:ids.find(c=>!team.includes(c))||ids[0];
+  inspect(selected);host.scrollTop=0;
+  requestAnimationFrame(()=>{
+   const el=$('.inspect',host);if(!el)return;
+   const diff=el.getBoundingClientRect().bottom-host.getBoundingClientRect().bottom;
+   if(diff>0)host.scrollTop+=diff+6;
+  });
  }
- draw();m.addEventListener('click',e=>{
+ filter.onchange=draw;draw();
+ m.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
-  if(b.hasAttribute('data-spot')){slot=+b.dataset.spot;draw()}
+  if(b.hasAttribute('data-spot')){slot=+b.dataset.spot;filter.value='-1';draw()}
   if(b.dataset.pal)inspect(+b.dataset.pal);
   if(b.dataset.equip){
    const c=+b.dataset.equip;if(!hasWard(c)||(c>47)!==(slot>=4))return;
@@ -3506,6 +3717,7 @@ function showRoster(slot,onChange){
   }
  });
 }
+
 function showDefHome(n=stageLimit(),back=showTitle){
  if(!wardOpen())return toast('中部地方の 風の 試練を こえよう！');
  n=Math.max(1,Math.min(stageLimit(),n));
@@ -3513,8 +3725,8 @@ function showDefHome(n=stageLimit(),back=showTitle){
  screen(topbar('ページまもり',tool('data-guide',glyph('book'),'あそびかた')+tool('data-exit',glyph('quit'),'もどる'))+`<main class="guardHub">
  <section class="wardVista">${img(AREA_IMG[a]+'.webp','wideView')}${img('anzu_cheer.png','hostAnzu')}${img('kohaku_happy.png','hostCat')}
  <div class="vistaText"><b>${n>40?'全国チャレンジ　':''}ステージ ${n}${n%5===0?'　★ 大風':''}</b>
- <h2>${groundNames[a]}</h2><button class="pickStage" data-stage-list>${glyph('map')}ステージを えらぶ ${glyph('play')}</button></div></section>
- <section class="teamBook"><div class="teamHead"><h2>${glyph('flag')}なかま　${count}人</h2><button data-change>入れかえ ${glyph('play')}</button></div>
+ <h2>${groundNames[a]}</h2><div class="trail5" aria-label="この 場所の 5ステージ">${Array.from({length:5},(_,k)=>{const v=n-(n-1)%5+k;return '<i class="'+(v===n?'here ': '')+(S.defBest>=v?'done':'')+'">'+(S.defBest>=v?'✓':k===4?'★':'')+'</i>'}).join('')}</div><button class="pickStage" data-stage-list>${glyph('map')}ステージを えらぶ ${glyph('play')}</button></div></section>
+ <section class="teamBook"><div class="teamHead"><h2>${glyph('flag')}なかま ${count}人</h2><button data-change>入れかえ ${glyph('play')}</button></div>
  <div class="tileRack">${team.map((c,i)=>teamTile(c,i)).join('')}</div>
  <div class="hubFoot"><p>${img('madousho_open.png','')}本を まもって、風の 門を ひらこう！</p>
  <button class="btn primary big" data-launch>スタート ${glyph('play')}</button></div></section></main>`);
@@ -3537,10 +3749,10 @@ function burst(g,x,type,from=x){g.fx.push({x,type,from,age:0,life:type==='summon
 function summon(g,i){
  const card=g.deck[i];if(!card||!card.c||g.paused||g.over)return false;
  const {c,st,left}=card;
- if(left>0){wardTip(g,'あと '+Math.ceil(left)+'秒 まってね',1.2);return false}
- if(g.mana<st.cost){wardTip(g,'青い まりょくが たまるまで まとう',1.2);return false}
+ if(left>0){wardTip(g,g.waiting?'先に 白い カードを おそう！':'あと '+Math.ceil(left)+'秒 まってね',1.2);return false}
+ if(g.mana<st.cost){wardTip(g,g.waiting?'「ここを おす」を えらぼう！':'まりょくが あと '+(st.cost-Math.floor(g.mana))+' いるよ',1.2);return false}
  if(g.units.length>=20){wardTip(g,'なかまが いっぱい！');return false}
- g.mana-=st.cost;card.left=st.cool;g.summoned++;
+ g.waiting=false;g.mana-=st.cost;card.left=st.cool;g.summoned++;
  const u={...st,id:++g.seq,x:120,max:st.hp,tick:0,hit:0,pulse:0,age:0,row:g.summoned%3};
  g.units.push(u);burst(g,u.x,st.special?'summon':'join');
  if(st.special){
@@ -3558,7 +3770,7 @@ function spawnWind(g){
  if(boss)wardTip(g,'大きな 風が くるよ！');
 }
 function stepDefense(g,dt){
- if(g.paused||g.over)return;
+ if(g.paused||g.over||g.waiting)return;
  g.t+=dt;g.mana=Math.min(g.maxMana,g.mana+g.regen*dt);
  for(const c of g.deck)c.left=Math.max(0,c.left-dt);
  if((g.spawn-=dt)<=0)spawnWind(g);
@@ -3595,6 +3807,9 @@ function stepDefense(g,dt){
 function startDefense(n,back=showTitle){
  if(!wardOpen()||!Number.isInteger(n)||n<1||n>stageLimit())return showTitle();
  const g=newDefense(n,back);
+ g.waiting=true;
+ g.mana=Math.max(g.mana,Math.min(...g.deck.slice(0,4).filter(d=>d.c).map(d=>d.st.cost),g.maxMana));
+ g.note='白い カードを おすと スタート！';
  screen(topbar('ページまもり　'+n,tool('data-pause','Ⅱ','休けい'))+`
  <main class="wdPlay"><section class="battlefield">
  ${img(AREA_IMG[g.area]+'.webp','wideView')}
@@ -3610,15 +3825,19 @@ function startDefense(n,back=showTitle){
  function sync(){
   bars[0].style.width=g.book+'%';bars[1].style.width=100*g.gate/g.max+'%';
   label(num,String(Math.floor(g.mana)));meter.style.width=100*g.mana/g.maxMana+'%';
-  label(msg,g.until>g.t?g.note:g.mail?'手紙を ひらいて パワーアップ！':'');
+  const charged=g.deck.slice(4).find(d=>d.c&&d.left===0);
+  label(msg,g.waiting?g.note:g.until>g.t?g.note:g.mail?(g.question?.answered?(g.question.good?'手紙の ごほうびを えらぼう！':'手紙の こたえを 見てみよう！'):'手紙を ひらいて パワーアップ！'):charged?wardShort(charged.c)+'を よべるよ！':'');
+  if(g.waiting!==!!ctx.canvas.dataset.wait){ctx.canvas.dataset.wait=g.waiting?'1':'';$('.wdPlay').classList.toggle('preparing',g.waiting)}
   if(letter.disabled===g.mail){letter.disabled=!g.mail;label($('b',letter),g.mail?'手紙を ひらく':'師匠の 手紙')}
-  label($('span',letter),g.mail?'！':Math.ceil(Math.max(0,g.nextMail-g.t))+'秒');
+  label($('span',letter),g.waiting?'':g.mail?'！':Math.ceil(Math.max(0,g.nextMail-g.t))+'秒');
   cards.forEach((el,i)=>{
    const d=g.deck[i];if(!d.c)return;
    const cool=d.left>0,poor=g.mana<d.st.cost;
    el.classList.toggle('waiting',cool||poor);el.classList.toggle('ready',!cool&&!poor);
-   label($('small',el),cool?Math.ceil(d.left)+'秒':poor?'ためよう':d.st.special?'よべる！':d.st.type);
-   $('.tileFill',el).style.width=(cool?100*(1-d.left/d.st.cool):100)+'%';
+   label($('small',el),cool?Math.ceil(d.left)+'秒':poor?'しずく あと'+(d.st.cost-Math.floor(g.mana)):d.st.special?'よべる！':g.waiting?'ここを おす':d.st.type);
+   const progress=Math.min(cool?1-d.left/d.st.cool:1,poor?g.mana/d.st.cost:1);
+   const percent=Math.floor(100*progress)+'%';
+   const bar=$('.tileFill',el);if(bar.style.width!==percent)bar.style.width=percent;
   });
  }
  let last=now(),paint=0;
@@ -3629,7 +3848,7 @@ function startDefense(n,back=showTitle){
    const dt=Math.max(0,elapsed)*(S.slow?.72:1),steps=Math.max(1,Math.ceil(dt/.034));
    for(let j=0;j<steps;j++)stepDefense(g,dt/steps);
    if(g.over){endDefense(g);return}
-   if(time>=paint){sync();drawLane(ctx,g);paint=time+1000/45}
+   if(time>=paint){sync();drawLane(ctx,g);paint=time+(g.waiting?130:1000/45)}
   }
   defFrame=requestAnimationFrame(frame);
  }
@@ -3646,23 +3865,38 @@ function startDefense(n,back=showTitle){
 function pauseWard(g){
  g.paused=true;
  const {m,close}=wardDialog('ひと休み',`<div class="wdRest">${img('kohaku_idle.png','')}<p>ステージ ${g.n}　${groundNames[g.area]}</p>
- <button class="btn primary big" data-dismiss>つづける</button><button class="btn" data-stop>なかまを えらび直す</button></div>`,()=>g.paused=false);
+ <div class="pauseTips">${g.waiting?'白い カードを 1まい おすと、風が ふきはじめるよ。':g.mail?'手紙を ひらこう。考えている あいだは 時間が 止まるよ。':'青い まりょくは 少しずつ たまるよ。金の カードは 光ったら よべるよ。'}</div>
+ <button class="btn primary big" data-dismiss>つづける</button><button class="btn" data-stop>やめて なかま選びへ</button></div>`,()=>g.paused=false);
  $('[data-stop]',m).onclick=()=>{close();showDefHome(g.n,g.back)};
 }
 function endDefense(g){
- const win=g.over==='win',end=CONFIG.trial&&g.n===5,stars=win?1+Number(g.book>=60)+Number(g.right>0&&g.miss===0):0;
+ const win=g.over==='win',end=CONFIG.trial&&g.n===5;
+ const healthy=g.book>=60,perfect=g.right>0&&g.miss===0;
+ const stars=win?1+Number(healthy)+Number(perfect):0;
  if(win){
   S.defBest=Math.max(S.defBest||0,g.n);S.seen['stars'+g.n]=Math.max(stars,S.seen['stars'+g.n]||0);
   if(g.area<7&&cleared(g.area,'gate'))markClear(g.area,'def',{stars:Math.max(stars,(S.nodes[key(g.area,'def')]||{}).stars||0)});
   save();
  }
+ const heading=!win?'もう一度 やってみよう！':g.n===40?'40ステージ クリア！':g.n%5===0?'大風が しずまった！':'風の 門が ひらいた！';
+ const next=groundNames[stageArea(g.n+1)],letters=g.right+g.miss;
+ const hint=!win?(g.miss?'まちがえた 問題は、手紙で また 出るよ。':!g.right?'手紙が 光ったら タップ！ 正解で 強くなるよ。':'まもりの あとに、星とばしを よぼう。')
+ :end?'体験版は ここまで。何度でも あそべるよ！'
+ :g.n===40?'つぎは 全国チャレンジ！':g.n%5===0?'つぎの 場所は「'+next+'」だよ。'
+ :!perfect?(letters?'手紙に 全問 正解で 星が つくよ。':'手紙を ひらいて 正解すると 星が つくよ。')
+ :!healthy?'本の 元気を 60％ のこすと 星が つくよ。':'星が 3つ そろったね！';
+ const score=(ok,label,value)=>`<div class="${ok&&win?'won':''}"><i>${win&&ok?'★':'☆'}</i><small>${label}</small><b>${value}</b></div>`;
  screen(topbar('ページまもり　'+g.n,'')+`<main class="main"><div class="result wdResult">
-  ${img(win?'anzu_cheer.png':'anzu_think.png','char')}
-  <h2>${win?'風の 門が ひらいた！':'もう一度 やってみよう！'}</h2>
-  ${win?`<p class="starScore">${'★'.repeat(stars)+'☆'.repeat(3-stars)}</p>`:''}
-  <p>しずめた 風　${g.cleared}　　手紙の 正解　${g.right}もん</p>
-  <p>${end&&win?'体験版は ここまで。旅の つづきで 新しい なかまに 会えるよ。':win?'本の 元気を 6わり のこして、手紙に 全問 正解で ★3つ！':'まもりの なかまと、遠くから 星を とばす なかまを 組み合わせよう。'}</p>
-  <div class="row">${end&&win?'':`<button class="btn primary" data-advance>${win?'つぎへ':'もう一度'} ▶</button>`}<button class="btn" data-team>なかまを えらぶ</button><button class="btn" data-away>もどる</button></div>
+ <div class="postcard">${img(AREA_IMG[g.area]+'.webp','wideView')}${img(win?'anzu_cheer.png':'anzu_think.png','heroEnd')}${img(win?'kohaku_happy.png':'kohaku_hint.png','catEnd')}<div><b>${groundNames[g.area]}</b><h2>${heading}</h2></div></div>
+ <div class="prizeRow">
+ ${score(win,'風の 門',win?'クリア！':'あと '+Math.ceil(100*g.gate/g.max)+'％')}
+ ${score(healthy,'本の 元気',Math.floor(g.book)+'％')}
+ ${score(perfect,'手紙の 正解',letters?g.right+' / '+letters+'もん':'まだだよ')}
+ </div>
+ <p class="prizeHint">${hint}</p>
+ <div class="prizeActions">
+ ${end&&win?'':`<button class="btn primary" data-advance>${win?'ステージ '+(g.n+1)+'へ':'もう一度'} ${glyph('play')}</button>`}
+ <button class="btn ${end&&win?'primary':''}" data-team>なかまを えらぶ</button><button class="btn" data-away>もどる</button></div>
  </div></main>`);
  on('[data-advance]',()=>startDefense(win?g.n+1:g.n,g.back));on('[data-team]',()=>showDefHome(win&&!end?g.n+1:g.n,g.back));on('[data-away]',g.back);
 }
@@ -3674,17 +3908,35 @@ const rewardList=[
  ['heal','本の ぬくもり','本と なかまの 元気を 回復','book'],
  ['friend','なかまの 声','金の カードから ひとり 登場','flag']
 ];
+// 復習待ちは問題の種類と県番号の組。以前の先頭の記録もそのまま使う。
+function wardMisses(){
+ const list=[];
+ for(let i=0;i<235;i++){
+  const code=+S.seen['wardRetry'+(i||'')];if(!code)break;
+  if(code>=101&&code<=547&&code%100>0&&code%100<=47&&!list.includes(code))list.push(code);
+ }
+ return list;
+}
+function noteAnswer(code,good){
+ const prev=wardMisses(),next=prev.filter(n=>n!==code);
+ if(!good)next.push(code);
+ for(let i=0;i<Math.max(next.length,prev.length);i++){
+  const k='wardRetry'+(i||'');
+  if(i<next.length)S.seen[k]=next[i];else delete S.seen[k];
+ }
+}
+
 function wardQ(g){
  const pool=wardIDs.filter(c=>c<48&&hasWard(c)),available=pool.length>=4?pool:DATA.areas[0].prefs;
- const retry=+S.seen.wardRetry||0,candidate=retry%100;
+ const retry=wardMisses().find(v=>available.includes(v%100)&&v%100!==g.previous)||0,candidate=retry%100;
  let c,kind;
  if(retry&&available.includes(candidate)&&g.previous!==candidate){c=candidate;kind=Math.floor(retry/100)-1}
  else{c=pick(available.filter(c=>c!==g.previous));kind=(g.step+g.n-1)%5}
  if(c===13&&kind===3)kind=0;
  const p=P(c);let question,art='',obj;
- if(kind===0||kind===2){obj=p.mb[kind===0?0:1];question=R(obj.n,obj.y)+'は どこの 名物？'}
+ if(kind===0||kind===2){obj=p.mb[kind===0?0:1];question='「'+R(obj.n,obj.y)+'」は どこの ページ？'}
  else if(kind===1){art=mapSVG({area:p.a,noLabel:true,cls:{[c]:'hl'}});question='色の ついた 都道府県は どこ？'}
- else if(kind===3){question=pcap(c)+'が '+capWord(c)+'の ところは どこ？'}
+ else if(kind===3){question=pcap(c)+'が '+capWord(c)+'なのは？'}
  else{obj=p.ms;question=R(obj.n,obj.y)+'が あるのは どこ？'}
  const other=available.filter(k=>k!==c&&(!obj||!P(k).mb.concat([P(k).ms]).some(x=>x.n===obj.n)));
  return {c,kind,art,question,choices:shuffle([c,...sample(other,3)]),code:(kind+1)*100+c};
@@ -3692,7 +3944,7 @@ function wardQ(g){
 function wardLetter(g){
  g.paused=true;
  const q=g.question||(g.question=wardQ(g));
- const {m,close}=wardDialog('師匠の 手紙','<div class="wardQ"></div>',()=>{g.paused=false});
+ const {m,close}=wardDialog('師匠の 手紙','<div class="wardQ"></div>',()=>{g.paused=false;if(document.hidden&&DEF===g)pauseWard(g)});
  const body=$('.wardQ',m);
  function finish(){g.mail=false;g.nextMail=g.t+20+Math.floor(Math.random()*11);g.previous=q.c;g.step++;g.question=null;close()}
  function result(){
@@ -3714,7 +3966,7 @@ function wardLetter(g){
     const i=g.deck[5].c?pick([4,5]):4,card=g.deck[i],prev=card.left;
     g.paused=false;card.left=0;summon(g,i);card.left=prev;
    }
-   wardTip(g,rewardList.find(x=>x[0]===k)[1]+'！');finish();
+   wardTip(g,({power:'みんなの 力が アップ！',mana:'まりょく まんたん！',charge:'金の カードを よぼう！',heal:'元気が もどったよ！',friend:'金の なかまが 来たよ！'})[k]);finish();
   };
  }
  if(q.answered)return result();
@@ -3724,9 +3976,9 @@ function wardLetter(g){
   if(q.answered||!m.isConnected)return;
   q.answered=true;q.good=+b.dataset.response===q.c;
   if(q.good){
-   g.right++;if(S.seen.wardRetry===q.code)delete S.seen.wardRetry;
+   g.right++;noteAnswer(q.code,true);
    q.perks=sample(rewardList.filter(r=>r[0]!=='friend'||g.units.length<20).filter(r=>r[0]!=='heal'||g.book<100||g.units.some(u=>u.hp<u.max)).filter(r=>r[0]!=='charge'||g.deck.some(d=>d.c>47&&d.left>0)),3);
-  }else{g.miss++;S.seen.wardRetry=q.code}
+  }else{g.miss++;noteAnswer(q.code,false)}
   save();result();
   const btns=$$('button',body);btns.forEach(b=>b.disabled=true);
   setTimeout(()=>{btns.forEach(b=>b.disabled=false);if(m.isConnected)btns[0].focus({preventScroll:true})},340);
@@ -3890,21 +4142,25 @@ function zukanDetail(c){
    かたちあて タイムアタック（九九ねこの タイムアタックと 同じ かたち）
    ========================================================= */
 function showShapeHome(){
-  if (CONFIG.trial) return showTrialEnd();
-  const best = S.shapeBest || 0;
-  const rk = CONFIG.shapeTA.ranks;
-  // v3: まず「スタート」。きろくは となり（せまい 画面では 下）に まとめる
-  screen(`${topbar('かたちあて', T_HOME)}<main class="main"><div class="home">
-    <section class="home-hero">${silSVG(17)}<h2>この 形は どこ？</h2>
-      <p>47都道府県から ${CONFIG.shapeTA.count}もん（1もん ${CONFIG.shapeTA.point}点）。<br>${Math.round(CONFIG.shapeTA.sec * (S.slow ? 1.5 : 1))}びょうで 何もん あたるかな。</p>
-      <button class="btn primary big" data-h="go">スタート ▶</button></section>
-    <section class="home-rec"><h3>ベスト きろく</h3><div class="best">${best}<small>点</small></div>
-      <p>しょうごう：<strong>${S.shapeTitle || 'まだ ない'}</strong></p>
-      <p style="font-size:15px">60点で チャージ短縮、80点で 力アップ。<br>100点と 日本一周で 金の日本列島！</p>
-      <ul class="ranks">${rk.slice(0, 3).map(r => `<li class="${best >= r[0] ? 'got' : ''}"><span>${best >= r[0] ? '✓ ' : ''}${r[1]}</span><span>${r[0]}点〜</span></li>`).join('')}</ul></section>
-  </div></main>`);
-  bindTools();
-  on('[data-h="go"]', () => startQuiz({ mode: 'shapeTA', area: null }));
+ if(CONFIG.trial)return showTrialEnd();
+ const best=S.shapeBest||0,rk=CONFIG.shapeTA.ranks;
+ const milestones=[[60,'チャージが 10％ 短くなる','clock'],[80,'なかまの 力が 20％ アップ','star'],[100,finishTrip()?'金の日本列島':'日本一周で 金の日本列島','map']];
+ screen(`${topbar('かたちあて',T_HOME)}<main class="main"><div class="home shapeHall">
+  <section class="home-hero">
+  <div class="shapeSample">${silSVG(17)}${img('kohaku_hint.png','')}</div>
+  <h2>この 形は どこ？</h2>
+  <p>${CONFIG.shapeTA.count}もんで ${CONFIG.shapeTA.count*CONFIG.shapeTA.point}点を めざそう！<br>${Math.round(CONFIG.shapeTA.sec*(S.slow?1.5:1))}秒 ・ 1もん ${CONFIG.shapeTA.point}点</p>
+  <button class="btn primary big" data-h="go">スタート ${glyph('play')}</button></section>
+  <section class="home-rec"><div class="bestNow"><b>ベスト</b><strong>${best}<small>点</small></strong><span>${best>=60?rk.find(r=>best>=r[0])[1]:best?'あと '+(60-best)+'点で しょうごう':'これから！'}</span></div>
+   <h3>ページまもりの ごほうび</h3>
+   <div class="giftList">${milestones.map(([v,text,ic],idx)=>{
+    const on=best>=v&&(v<100||finishTrip());
+    return `<div class="${on?'earned':''}">${idx===2?wardIcon(56):glyph(ic)}<div><b>${v}点　${rk[2-idx][1]}</b><small>${text}</small></div>${on?'<i>✓</i>':glyph('pad')}</div>`
+   }).join('')}</div>
+   ${wardOpen()?'<button data-h="guard" class="btn small">ページまもりへ '+glyph('play')+'</button>':''}
+  </section>
+ </div></main>`);
+ bindTools();on('[data-h="go"]',()=>startQuiz({mode:'shapeTA',area:null}));on('[data-h="guard"]',()=>showDefHome(stageLimit(),showShapeHome));
 }
 
 /* =========================================================
